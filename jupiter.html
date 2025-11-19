@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jupiter - Solar System Explorer</title>
+  <style>
+    /* Same CSS */
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html{ font-size:16px; scroll-behavior:smooth; }
+    body{ font-family:'Segoe UI', Arial, sans-serif; min-height:100vh; display:flex; flex-direction:column; }
+    :root{
+      --primary:#1565c0; --secondary:#fbc02d; --bg-color:#f5f7fa; --text-color:#222;
+      --nav-bg:#fff; --nav-link:#1565c0; --nav-active-bg:#e3f2fd; --nav-active-color:#0d47a1;
+      --toggle-bg:#e3f2fd; --toggle-knob:#1565c0; --footer-bg:#222; --footer-text:#fff;
+    }
+    #theme-dark:checked ~ .site-wrapper{
+      --primary:#90caf9; --secondary:#ffd54f; --bg-color:#181c24; --text-color:#f5f7fa;
+      --nav-bg:#23272f; --nav-link:#90caf9; --nav-active-bg:#263238; --nav-active-color:#ffd54f;
+      --toggle-bg:#263238; --toggle-knob:#ffd54f; --footer-bg:#181c24; --footer-text:#90caf9;
+    }
+    .navbar{ background:var(--nav-bg); box-shadow:0 2px 8px rgba(0,0,0,0.04); padding:.5rem 1rem; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; }
+    .navbar ul{ list-style:none; display:flex; gap:.5rem; align-items:center; margin:0; padding:0; }
+    .navbar a{ display:block; padding:.5rem 1rem; color:var(--nav-link); text-decoration:none; border-radius:4px; transition:background .2s,color .2s; font-weight:500; }
+    .navbar a.active, .navbar a[aria-current="page"]{ background:var(--nav-active-bg); color:var(--nav-active-color); font-weight:700; cursor:default; pointer-events:none; }
+    .navbar a:hover:not(.active){ background:var(--primary); color:#fff; }
+    .theme-toggle{ display:flex; align-items:center; gap:.5rem; margin-left:1rem; }
+    .theme-control-input{ position:absolute; opacity:0; pointer-events:none; width:0; height:0; }
+    .theme-toggle label{ cursor:pointer; padding:.25rem .75rem; border-radius:20px; background:var(--toggle-bg); color:var(--nav-link); font-size:1rem; transition:background .2s, color .2s; user-select:none; border:2px solid transparent; }
+    #theme-light:checked + label[for="theme-light"], #theme-dark:checked + label[for="theme-dark"]{ background:var(--primary); color:#fff; border-color:var(--primary); font-weight:700; }
+    .site-wrapper{ flex:1 1 auto; background:var(--bg-color); color:var(--text-color); padding:2rem 1rem 1rem 1rem; max-width:900px; margin:0 auto; border-radius:8px; box-shadow:0 4px 24px rgba(0,0,0,0.03); }
+    h1{ font-size:2.5rem; color:var(--primary); margin-bottom:.5rem; }
+    h2{ font-size:1.5rem; color:var(--secondary); margin-top:2rem; margin-bottom:.5rem; }
+    p{ margin-bottom:1rem; line-height:1.7; }
+    .planet-list{ display:flex; flex-wrap:wrap; gap:1rem; margin-top:2rem; justify-content:center; }
+    .planet-card{ background:var(--nav-bg); border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06); padding:1rem; min-width:140px; text-align:center; transition:transform .15s; }
+    .planet-card:hover{ transform:translateY(-4px) scale(1.03); box-shadow:0 6px 18px rgba(0,0,0,0.09); }
+    .planet-card a{ color:var(--primary); text-decoration:none; font-weight:600; font-size:1.1rem; }
+    footer{ background:var(--footer-bg); color:var(--footer-text); text-align:center; padding:1rem 0; font-size:.95rem; letter-spacing:.02em; margin-top:2rem; border-radius:0 0 8px 8px; }
+    @media (max-width:700px){ .planet-list{ flex-direction:column; align-items:stretch; } .site-wrapper{ padding:1rem .5rem; } .navbar ul{ flex-wrap:wrap; gap:.25rem; } }
+  </style>
+</head>
+<body>
+  <input id="theme-light" class="theme-control-input" type="radio" name="theme" checked />
+  <input id="theme-dark"  class="theme-control-input" type="radio" name="theme" />
+
+  <div class="site-wrapper">
+    <header>
+      <nav class="navbar" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="sun.html">Sun</a></li>
+          <li><a href="mercury.html">Mercury</a></li>
+          <li><a href="venus.html">Venus</a></li>
+          <li><a href="earth.html">Earth</a></li>
+          <li><a href="mars.html">Mars</a></li>
+          <li><a href="jupiter.html" class="active" aria-current="page">Jupiter</a></li>
+          <li><a href="saturn.html">Saturn</a></li>
+          <li><a href="uranus.html">Uranus</a></li>
+          <li><a href="neptune.html">Neptune</a></li>
+        </ul>
+
+        <div class="theme-toggle" aria-label="Theme toggle">
+          <label for="theme-light" tabindex="0">☀️ Light</label>
+          <label for="theme-dark"  tabindex="0">🌙 Dark</label>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <h1>♃ Jupiter</h1>
+      <p>Jupiter is the largest planet, a gas giant with a strong magnetic field and many moons. It features the Great Red Spot, a long-lived storm.</p>
+
+      <h2>Key facts</h2>
+      <p>Diameter: ~139,820 km; Mass: ~318 Earth masses; Orbital period: ~11.86 years.</p>
+
+      <h2>Moons</h2>
+      <p>Notable moons: Io, Europa, Ganymede, Callisto. Ganymede is the largest moon in the Solar System.</p>
+
+      <h2>Explore other bodies</h2>
+      <div class="planet-list">
+        <div class="planet-card"><a href="sun.html">☀️ Sun</a></div>
+        <div class="planet-card"><a href="mercury.html">☿ Mercury</a></div>
+        <div class="planet-card"><a href="venus.html">♀ Venus</a></div>
+        <div class="planet-card"><a href="earth.html">🌍 Earth</a></div>
+        <div class="planet-card"><a href="mars.html">♂ Mars</a></div>
+        <div class="planet-card"><a href="saturn.html">♄ Saturn</a></div>
+        <div class="planet-card"><a href="uranus.html">♅ Uranus</a></div>
+        <div class="planet-card"><a href="neptune.html">♆ Neptune</a></div>
+      </div>
+    </main>
+
+    <footer>&copy; 2025 Solar System Explorer. Made by Arpan. All rights reserved.</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!-- Save as: neptune.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neptune - Solar System Explorer</title>
+  <style>
+    /* Reset & base */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; background: #eef2f6; }
+
+    /* Light theme variables (defaults) */
+    :root{
+      --primary:#1565c0; --secondary:#fbc02d; --bg-color:#f5f7fa; --text-color:#222;
+      --nav-bg:#fff; --nav-link:#1565c0; --nav-active-bg:#e3f2fd; --nav-active-color:#0d47a1;
+      --toggle-bg:#e3f2fd; --footer-bg:#222; --footer-text:#fff;
+    }
+
+    /* Dark theme overrides applied when the hidden #theme-dark radio (a sibling) is checked */
+    #theme-dark:checked ~ .site-wrapper{
+      --primary:#90caf9; --secondary:#ffd54f; --bg-color:#0f1620; --text-color:#e9f0fb;
+      --nav-bg:#12151a; --nav-link:#90caf9; --nav-active-bg:#1e2a33; --nav-active-color:#ffd54f;
+      --toggle-bg:#1e2a33; --footer-bg:#0f1620; --footer-text:#90caf9;
+    }
+
+    /* Navbar */
+    .navbar{
+      background:var(--nav-bg);
+      box-shadow:0 2px 8px rgba(0,0,0,0.04);
+      padding:.5rem 1rem;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+    .navbar ul{ list-style:none; display:flex; gap:.5rem; align-items:center; margin:0; padding:0; flex-wrap:wrap; }
+    .navbar a{ display:block; padding:.5rem 1rem; color:var(--nav-link); text-decoration:none; border-radius:4px; transition:background .2s,color .2s; font-weight:500; }
+    .navbar a.active, .navbar a[aria-current="page"]{ background:var(--nav-active-bg); color:var(--nav-active-color); font-weight:700; cursor:default; pointer-events:none; }
+    .navbar a:hover:not(.active){ background:var(--primary); color:#fff; }
+
+    /* Visible toggle controls (labels) placed inside navbar, but radios live before .site-wrapper */
+    .theme-toggle{ display:flex; align-items:center; gap:.5rem; margin-left:1rem; }
+    .theme-toggle label{
+      cursor:pointer;
+      padding:.25rem .75rem;
+      border-radius:20px;
+      background:var(--toggle-bg);
+      color:var(--nav-link);
+      font-size:1rem;
+      transition:background .2s, color .2s;
+      user-select:none;
+      border:2px solid transparent;
+    }
+
+    /* Hidden radios must be siblings (before) of .site-wrapper */
+    .theme-radio{ position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+
+    /* Visual feedback: style the matching label when its radio is checked */
+    #theme-light:checked ~ .site-wrapper .navbar .theme-toggle label[for="theme-light"],
+    #theme-dark:checked  ~ .site-wrapper .navbar .theme-toggle label[for="theme-dark"]{
+      background:var(--primary); color:#fff; border-color:var(--primary); font-weight:700;
+    }
+
+    /* Page container */
+    .site-wrapper{
+      flex:1 1 auto;
+      background:var(--bg-color);
+      color:var(--text-color);
+      padding:2rem 1rem 1rem 1rem;
+      max-width:920px;
+      margin:1rem auto;
+      border-radius:10px;
+      box-shadow:0 6px 30px rgba(0,0,0,0.04);
+    }
+
+    h1{ font-size:2.4rem; color:var(--primary); margin-bottom:.5rem; }
+    h2{ font-size:1.25rem; color:var(--secondary); margin-top:1.5rem; margin-bottom:.5rem; }
+    p{ margin-bottom:1rem; line-height:1.7; }
+
+    .planet-list{ display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.5rem; justify-content:center; }
+    .planet-card{ background:var(--nav-bg); border-radius:8px; padding:1rem; min-width:140px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.06); transition:transform .15s; }
+    .planet-card:hover{ transform:translateY(-4px) scale(1.03); box-shadow:0 6px 18px rgba(0,0,0,0.09); }
+    .planet-card a{ color:var(--primary); text-decoration:none; font-weight:600; font-size:1.05rem; }
+
+    footer{ background:var(--footer-bg); color:var(--footer-text); text-align:center; padding:1rem 0; font-size:.95rem; margin-top:2rem; border-radius:0 0 8px 8px; }
+
+    @media (max-width:700px){
+      .planet-list{ flex-direction:column; align-items:stretch; }
+      .site-wrapper{ padding:1rem .5rem; margin:.5rem; }
+      .navbar ul{ gap:.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden radios placed BEFORE the padded .site-wrapper -->
+  <input id="theme-light" class="theme-radio" type="radio" name="theme" checked />
+  <input id="theme-dark"  class="theme-radio" type="radio" name="theme" />
+
+  <div class="site-wrapper">
+    <header>
+      <nav class="navbar" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="sun.html">Sun</a></li>
+          <li><a href="mercury.html">Mercury</a></li>
+          <li><a href="venus.html">Venus</a></li>
+          <li><a href="earth.html">Earth</a></li>
+          <li><a href="mars.html">Mars</a></li>
+          <li><a href="jupiter.html">Jupiter</a></li>
+          <li><a href="saturn.html">Saturn</a></li>
+          <li><a href="uranus.html">Uranus</a></li>
+          <li><a href="neptune.html" class="active" aria-current="page">Neptune</a></li>
+        </ul>
+
+        <!-- Visible controls: labels target the hidden radios above -->
+        <div class="theme-toggle" aria-label="Theme toggle">
+          <label for="theme-light" tabindex="0">☀️ Light</label>
+          <label for="theme-dark"  tabindex="0">🌙 Dark</label>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <h1>♆ Neptune</h1>
+      <p>Neptune is an ice giant with deep-blue color from methane and other compounds. It has powerful winds, dynamic weather and a set of faint rings.</p>
+
+      <h2>Key facts</h2>
+      <p>Diameter: ~49,244 km; Orbital period: ~164.8 Earth years; Mean distance: ~30.1 AU; Winds can exceed 2,000 km/h.</p>
+
+      <h2>Atmosphere & moons</h2>
+      <p>Atmosphere of hydrogen, helium and methane; largest moon Triton is geologically active. Neptune has 14 known moons and faint rings.</p>
+
+      <h2>Exploration</h2>
+      <p>Voyager 2 visited Neptune in 1989; future mission concepts would return for detailed study of Neptune and Triton.</p>
+
+      <h2>Explore other bodies</h2>
+      <div class="planet-list">
+        <div class="planet-card"><a href="sun.html">☀️ Sun</a></div>
+        <div class="planet-card"><a href="mercury.html">☿ Mercury</a></div>
+        <div class="planet-card"><a href="venus.html">♀ Venus</a></div>
+        <div class="planet-card"><a href="earth.html">🌍 Earth</a></div>
+        <div class="planet-card"><a href="mars.html">♂ Mars</a></div>
+        <div class="planet-card"><a href="jupiter.html">♃ Jupiter</a></div>
+        <div class="planet-card"><a href="saturn.html">♄ Saturn</a></div>
+        <div class="planet-card"><a href="uranus.html">♅ Uranus</a></div>
+      </div>
+    </main>
+
+    <footer>&copy; 2025 Solar System Explorer. Made by Arpan. All rights reserved.</footer>
+  </div>
+</body>
+</html>
